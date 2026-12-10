@@ -221,15 +221,23 @@
     }
 
     var thumbExtra = mode === 'home' ? 'is-mixed' : '';
-    grid.innerHTML = list.map(function (it) {
-      return cardHTML(it, thumbExtra);
+    grid.innerHTML = list.map(function (it, i) {
+      return cardHTML(it, thumbExtra, i);
     }).join('');
   }
 
-  function cardHTML(item, thumbExtra) {
+  /* 从详情页退回来时，有的手机浏览器会直接把上次的列表还原，
+     图片不重新请求，看着像只剩刚看过的那一张。回来就重画一遍。 */
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && BASE.length) renderGrid();
+  });
+
+  function cardHTML(item, thumbExtra, index) {
     var esc = window.SG.esc;
     var thumbClass = thumbExtra || window.SG.thumbClass(item.type);
     var alt = item.type === 'avatar' ? '头像' : '壁纸';
+    // 前几张直接加载，剩下的再懒加载，省得来回切页时一片空白
+    var loading = (index || 0) < 8 ? 'eager' : 'lazy';
 
     // 壁纸按原图比例出卡，竖的横的都完整显示，不裁
     var ratio = '';
@@ -242,7 +250,7 @@
 
     return '<a class="card" href="viewer.html?id=' + encodeURIComponent(item.id || '') + '" aria-label="看原图">' +
         '<div class="thumb ' + thumbClass + '"' + ratio + '>' +
-          '<img src="' + esc(item.src) + '" alt="' + alt + '" loading="lazy" decoding="async">' +
+          '<img src="' + esc(item.src) + '" alt="' + alt + '" loading="' + loading + '" decoding="async">' +
           '<span class="thumb-fallback" hidden>' +
             '<span class="ph-mark"></span>' +
             '<span class="ph-text">稍后补上</span>' +

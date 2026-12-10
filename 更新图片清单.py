@@ -16,6 +16,7 @@ python 更新图片清单.py）。它会扫一遍 assets/avatars 和 assets/wall
 import os
 import re
 import struct
+import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 FOLDERS = [
@@ -126,6 +127,27 @@ def write(files):
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as fp:
         fp.write('\n'.join(lines))
+
+    bump_version()
+
+
+def bump_version():
+    """给页面里的 works.js 换个版本号，免得浏览器拿旧清单不刷新"""
+    stamp = str(int(time.time()))
+    for name in os.listdir(ROOT):
+        if not name.lower().endswith('.html'):
+            continue
+        path = os.path.join(ROOT, name)
+        try:
+            with open(path, 'r', encoding='utf-8') as fp:
+                html = fp.read()
+        except OSError:
+            continue
+        new = re.sub(r'src="data/works\.js(\?v=[^"]*)?"',
+                     'src="data/works.js?v=%s"' % stamp, html)
+        if new != html:
+            with open(path, 'w', encoding='utf-8') as fp:
+                fp.write(new)
 
 
 def main():

@@ -457,7 +457,6 @@ button:focus-visible {
 .toolbar.is-stuck {
   box-shadow: 0 6px 12px -10px rgba(35, 34, 32, 0.35);
 }
-}
 
 .filters {
   display: flex;
@@ -1070,6 +1069,11 @@ button:focus-visible {
   .nav > a { padding: 7px 10px; font-size: 13px; }
 
   .wrap { padding: 0 16px; }
+
+  /* 手机上筛选条收紧一点，吸顶时少占地方 */
+  .toolbar { gap: 8px 12px; margin: 0 -16px; padding: 9px 16px 10px; }
+  .chip { padding: 7px 13px; font-size: 13px; }
+  .filters-sub .chip-sub { padding: 4px 11px; font-size: 12px; }
 
   .hero { padding: 32px 0 6px; }
 

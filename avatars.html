@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>头像专区 · 拾光图库</title>
+<meta name="description" content="原创头像，真人和二次元都有，免费下载，原图不压缩。">
+<meta name="theme-color" content="#f6f6f4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-dot"></span>
+      <span>拾光图库</span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="avatars.html" aria-current="page">头像专区</a>
+      <a href="wallpapers.html">壁纸专区</a>
+      <a href="sponsor.html">赞助支持</a>
+      <a href="about.html">关于我</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="page-head">
+    <h1>头像专区</h1>
+    <p class="page-desc">
+      都是方形的，直接拿去当头像，不用再裁。分真人和二次元，男的女的都有，下面两排点一下就能筛。
+    </p>
+    <p class="page-hint">
+      第一排挑分类，第二排挑男女，两个可以叠着用，再点一次就是取消。点开一张进原图页，存下来的就是原图。
+    </p>
+  </section>
+
+  <!-- 筛选：真人 / 二次元，数字是当前分类下的图片数量 -->
+  <div class="toolbar">
+    <div class="filter-rows">
+      <div class="filters" id="filters">
+        <button class="chip is-active" type="button" data-filter="全部" aria-pressed="true">全部 <span class="chip-count" data-chip-count="all"></span></button>
+        <button class="chip" type="button" data-filter="真人" aria-pressed="false">真人 <span class="chip-count" data-chip-count="真人"></span></button>
+        <button class="chip" type="button" data-filter="二次元" aria-pressed="false">二次元 <span class="chip-count" data-chip-count="二次元"></span></button>
+      </div>
+
+      <div class="filters filters-sub" id="filtersSub">
+        <button class="chip chip-sub" type="button" data-sex="男" aria-pressed="false">男 <span class="chip-count" data-sex-count="男"></span></button>
+        <button class="chip chip-sub" type="button" data-sex="女" aria-pressed="false">女 <span class="chip-count" data-sex-count="女"></span></button>
+      </div>
+    </div>
+    <p class="result-line" id="resultLine"></p>
+  </div>
+
+  <div class="state" id="gridState">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span>加载中…</span>
+  </div>
+
+  <div class="grid" id="grid" data-mode="list" data-type="avatar"></div>
+
+  <noscript>
+    <p class="notice">这个站点靠脚本读图，请打开浏览器的 JavaScript。</p>
+  </noscript>
+
+  <section class="next-links">
+    <p>头像看完，可以去壁纸那边转转，手机和电脑的尺寸都收了。</p>
+    <div class="next-actions">
+      <a class="btn btn-solid" href="wallpapers.html">去壁纸专区</a>
+      <a class="btn" href="about.html">这些图怎么做出来的</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="index.html">首页</a>
+      <a href="avatars.html">头像专区</a>
+      <a href="wallpapers.html">壁纸专区</a>
+      <a href="sponsor.html">赞助支持</a>
+      <a href="about.html">关于我</a>
+    </nav>
+    <p>© <span data-year>2026</span> 拾光图库，图片均为自制，可自行保存使用</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
+
+<script src="data/works.js"></script>
+<script src="js/common.js"></script>
+<script src="js/gallery.js"></script>
+</body>
+</html>

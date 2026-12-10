@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>查看原图 · 拾光图库</title>
+<meta name="description" content="看完整的原图，可以直接保存。">
+<meta name="theme-color" content="#f6f6f4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-dot"></span>
+      <span>拾光图库</span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="avatars.html">头像专区</a>
+      <a href="wallpapers.html">壁纸专区</a>
+      <a href="sponsor.html">赞助支持</a>
+      <a href="about.html">关于我</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap viewer">
+
+  <a class="viewer-back" id="backLink" href="avatars.html">返回列表</a>
+
+  <div class="state" id="viewerState">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span>加载中…</span>
+  </div>
+
+  <!-- 原图：加载失败时显示下面的占位 -->
+  <div class="viewer-stage" id="viewerStage" hidden>
+    <img id="viewerImg" alt="">
+    <span class="thumb-fallback" hidden>
+      <span class="ph-mark"></span>
+      <span class="ph-text">这张图还没放上来</span>
+      <span class="ph-file">过几天再来看看</span>
+    </span>
+  </div>
+
+  <div id="viewerBody" hidden>
+    <div class="viewer-actions">
+      <a class="btn btn-solid" id="downloadBtn" href="#" download>存原图</a>
+      <a class="btn" id="prevBtn" href="#" aria-disabled="true">上一张</a>
+      <a class="btn" id="nextBtn" href="#" aria-disabled="true">下一张</a>
+    </div>
+
+    <p class="save-tip">
+      手机长按图片选「保存图片」；电脑右键「图片另存为」，或者点上面的「存原图」。
+      存下来的就是原图，没有再压缩过。
+    </p>
+
+    <div class="viewer-next">
+      <span>还想要别的？</span>
+      <a href="avatars.html">看更多头像</a>
+      <a href="wallpapers.html">看更多壁纸</a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="index.html">首页</a>
+      <a href="avatars.html">头像专区</a>
+      <a href="wallpapers.html">壁纸专区</a>
+      <a href="sponsor.html">赞助支持</a>
+      <a href="about.html">关于我</a>
+    </nav>
+    <p>© <span data-year>2026</span> 拾光图库，图片均为自制，可自行保存使用</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
+
+<script src="data/works.js"></script>
+<script src="js/common.js"></script>
+<script src="js/viewer.js"></script>
+</body>
+</html>

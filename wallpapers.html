@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>壁纸专区 · 拾光图库</title>
+<meta name="description" content="原创壁纸，手机和电脑都有，免费下载，原图不压缩。">
+<meta name="theme-color" content="#f6f6f4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-dot"></span>
+      <span>拾光图库</span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="avatars.html">头像专区</a>
+      <a href="wallpapers.html" aria-current="page">壁纸专区</a>
+      <a href="sponsor.html">赞助支持</a>
+      <a href="about.html">关于我</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="page-head">
+    <h1>壁纸专区</h1>
+    <p class="page-desc">
+      手机的、电脑的都在这里，原图不压缩，放大看也不糊。真人和二次元都有，也分了男女。
+    </p>
+    <p class="page-hint">
+      第二排左边挑男女，右边挑竖屏横屏。竖的适合手机，横的适合电脑和显示器。几个条件能一起用，再点一次就取消。
+    </p>
+  </section>
+
+  <div class="toolbar">
+    <div class="filter-rows">
+      <div class="filters" id="filters">
+        <button class="chip is-active" type="button" data-filter="全部" aria-pressed="true">全部 <span class="chip-count" data-chip-count="all"></span></button>
+        <button class="chip" type="button" data-filter="真人" aria-pressed="false">真人 <span class="chip-count" data-chip-count="真人"></span></button>
+        <button class="chip" type="button" data-filter="二次元" aria-pressed="false">二次元 <span class="chip-count" data-chip-count="二次元"></span></button>
+      </div>
+
+      <div class="filters filters-sub" id="filtersSub">
+        <button class="chip chip-sub" type="button" data-sex="男" aria-pressed="false">男 <span class="chip-count" data-sex-count="男"></span></button>
+        <button class="chip chip-sub" type="button" data-sex="女" aria-pressed="false">女 <span class="chip-count" data-sex-count="女"></span></button>
+        <button class="chip chip-sub chip-sub-gap" type="button" data-dir="v" aria-pressed="false">竖屏 <span class="chip-count" data-dir-count="v"></span></button>
+        <button class="chip chip-sub" type="button" data-dir="h" aria-pressed="false">横屏 <span class="chip-count" data-dir-count="h"></span></button>
+      </div>
+    </div>
+    <p class="result-line" id="resultLine"></p>
+  </div>
+
+  <div class="state" id="gridState">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span>加载中…</span>
+  </div>
+
+  <div class="grid" id="grid" data-mode="list" data-type="wallpaper"></div>
+
+  <noscript>
+    <p class="notice">这个站点靠脚本读图，请打开浏览器的 JavaScript。</p>
+  </noscript>
+
+  <section class="next-links">
+    <p>壁纸挑好了，头像也可以顺手换一张，同一套风格看着更齐。</p>
+    <div class="next-actions">
+      <a class="btn btn-solid" href="avatars.html">去头像专区</a>
+      <a class="btn" href="about.html">这些图怎么做出来的</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="index.html">首页</a>
+      <a href="avatars.html">头像专区</a>
+      <a href="wallpapers.html">壁纸专区</a>
+      <a href="sponsor.html">赞助支持</a>
+      <a href="about.html">关于我</a>
+    </nav>
+    <p>© <span data-year>2026</span> 拾光图库，图片均为自制，可自行保存使用</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
+
+<script src="data/works.js"></script>
+<script src="js/common.js"></script>
+<script src="js/gallery.js"></script>
+</body>
+</html>

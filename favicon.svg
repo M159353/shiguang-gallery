@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="拾光图库">
+  <rect width="64" height="64" rx="14" fill="#f4f2ee"/>
+  <circle cx="32" cy="28" r="10" fill="none" stroke="#a68b72" stroke-width="2.6"/>
+  <path d="M18 46h28" stroke="#a68b72" stroke-width="2.6" stroke-linecap="round" opacity="0.5"/>
+</svg>

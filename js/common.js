@@ -106,6 +106,34 @@
   }
 
   /* ----------------------------------------------------------------------
+     3.5 筛选条吸顶：页头多高算出来，滑到顶时给条阴影
+     ---------------------------------------------------------------------- */
+  var headerEl = document.querySelector('.site-header');
+  var toolbarEl = document.querySelector('.toolbar');
+
+  function headerHeight() {
+    return headerEl ? headerEl.offsetHeight : 0;
+  }
+
+  function syncHeaderHeight() {
+    document.documentElement.style.setProperty('--header-h', headerHeight() + 'px');
+    updateStuck();
+  }
+
+  function updateStuck() {
+    if (!toolbarEl) return;
+    var top = toolbarEl.getBoundingClientRect().top;
+    toolbarEl.classList.toggle('is-stuck', top <= headerHeight() + 1);
+  }
+
+  if (toolbarEl) {
+    window.addEventListener('scroll', updateStuck, { passive: true });
+    window.addEventListener('resize', syncHeaderHeight, { passive: true });
+    window.addEventListener('load', syncHeaderHeight);
+    syncHeaderHeight();
+  }
+
+  /* ----------------------------------------------------------------------
      4. 图片：加载成功标记，失败时显示占位
      事件委托，所有图片统一处理，新增图片不用改代码
      ---------------------------------------------------------------------- */

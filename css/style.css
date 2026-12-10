@@ -301,13 +301,13 @@ button:focus-visible {
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr;          /* 手机端：单列 */
+  grid-template-columns: repeat(2, 1fr);   /* 手机端两列，一屏能多看几张 */
   align-items: start;                  /* 卡片按自己的高度排，不拉伸留空 */
-  gap: var(--gap);
+  gap: 10px;
 }
 
 @media (min-width: 560px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: var(--gap); }
 }
 
 @media (min-width: 720px) {
@@ -375,7 +375,7 @@ button:focus-visible {
 
 .thumb.is-avatar { aspect-ratio: 1 / 1; }
 .thumb.is-wallpaper { aspect-ratio: var(--ratio, 4 / 5); }   /* 有原图比例就按比例，没有就 4:5 */
-.thumb.is-mixed { aspect-ratio: 4 / 3; }      /* 首页混合预览用 */
+.thumb.is-mixed { aspect-ratio: 1 / 1; }      /* 首页混合预览用方图，竖横都不难看 */
 
 /* 首页混合预览：裁一点边，排得整齐 */
 .thumb.is-mixed img { object-fit: cover; }
@@ -440,12 +440,23 @@ button:focus-visible {
 /* ============================ 筛选条与标签页 ============================ */
 
 .toolbar {
+  position: sticky;                    /* 往下滑的时候筛选跟着走，不用滑回顶部 */
+  top: var(--header-h, 70px);
+  z-index: 40;
   display: flex;
   align-items: center;
   justify-content: flex-start;
   flex-wrap: wrap;
   gap: 10px 16px;
-  padding: 16px 0 18px;
+  margin: 0 -20px;
+  padding: 12px 20px 14px;
+  background: var(--bg);
+  transition: box-shadow 0.18s ease;
+}
+
+.toolbar.is-stuck {
+  box-shadow: 0 6px 12px -10px rgba(35, 34, 32, 0.35);
+}
 }
 
 .filters {

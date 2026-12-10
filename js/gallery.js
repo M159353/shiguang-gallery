@@ -114,9 +114,11 @@
 
     var box = grid.getBoundingClientRect();
     var toolbar = filtersEl ? filtersEl.getBoundingClientRect() : box;
+    var headerEl = document.querySelector('.site-header');
+    var headerH = headerEl ? headerEl.offsetHeight : 0;
 
-    if (box.top < 60 || box.top > window.innerHeight - 140) {
-      var target = window.scrollY + box.top - (toolbar.height + 76);
+    if (box.top < headerH + 60 || box.top > window.innerHeight - 140) {
+      var target = window.scrollY + box.top - (headerH + toolbar.height + 28);
       window.scrollTo({ top: Math.max(target, 0), behavior: 'smooth' });
     }
   }

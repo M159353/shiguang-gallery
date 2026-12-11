@@ -6,8 +6,10 @@
 <title>拾光图库 · 原创头像与壁纸，免费下载</title>
 <meta name="description" content="自己做的头像和壁纸，真人和二次元的都有。全部免费下载，不用注册。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="拾光图库 · 原创头像与壁纸">
-<meta property="og:description" content="自己做的头像和壁纸，真人和二次元的都有，原图免费下载。">
+<meta property="og:site_name" content="拾光图库">
+<meta property="og:title" content="拾光图库 · 独家头像与壁纸">
+<meta property="og:description" content="自己做的头像和壁纸，真人和二次元的都有，原图不压缩，只在这里发布。">
+<meta property="og:url" content="https://m159353.github.io/shiguang-gallery/">
 <meta name="theme-color" content="#f6f6f4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css?v=20261211a">
@@ -39,27 +41,35 @@
     <p class="hero-kicker">头像和壁纸</p>
     <h1>拾光图库</h1>
     <p class="hero-desc">
-      自己做的头像和壁纸，真人、二次元都有，男女分开，能按分类、性别、竖横着筛。
-      图都是原图，不压缩、不加水印，点开就能存，不用注册，也不用付钱。
+      头像和壁纸都是我自己做的，只在这里发，别的地方没有。
+      真人、二次元都有，男女分开，能按分类、性别、竖横着筛。
+      头像是一张方的，换上就是完整的一张；壁纸分手机竖版和电脑横版，按屏幕挑。
+      图都是原图，不压缩、不加水印，点开看大图，不用注册，也不用付钱。
     </p>
   </section>
 
   <!-- ==================== 两个分区入口 ==================== -->
   <section class="entries" aria-label="分区入口">
     <a class="entry" href="avatars.html">
-      <span class="entry-index">01</span>
-      <span class="entry-text">
+      <span class="entry-head">
+        <span class="entry-index">01</span>
         <span class="entry-title">头像专区</span>
-        <span class="entry-desc">方形头像，分类和男女都能筛，<span data-count="avatar" data-suffix="张" data-zero="还没放图"> </span></span>
+      </span>
+      <span class="entry-text">
+        <span class="entry-desc">方形头像，换上就是完整的一张，不用再裁。</span>
+        <span class="entry-meta"><b>能筛：</b>真人 / 二次元 · 男 / 女 · <span data-count="avatar" data-suffix="张" data-zero="还没放图"> </span></span>
       </span>
       <span class="entry-go">看全部 →</span>
     </a>
 
     <a class="entry" href="wallpapers.html">
-      <span class="entry-index">02</span>
-      <span class="entry-text">
+      <span class="entry-head">
+        <span class="entry-index">02</span>
         <span class="entry-title">壁纸专区</span>
-        <span class="entry-desc">手机和电脑，竖横分开，<span data-count="wallpaper" data-suffix="张" data-zero="还没放图"> </span></span>
+      </span>
+      <span class="entry-text">
+        <span class="entry-desc">手机竖版、电脑横版分开放，按屏幕挑就行。</span>
+        <span class="entry-meta"><b>能筛：</b>真人 / 二次元 · 男 / 女 · 竖屏 / 横屏 · <span data-count="wallpaper" data-suffix="张" data-zero="还没放图"> </span></span>
       </span>
       <span class="entry-go">看全部 →</span>
     </a>
@@ -80,7 +90,9 @@
       <span>加载中…</span>
     </div>
 
-    <div class="grid" id="grid" data-mode="home" data-limit="8"></div>
+    <p class="section-note">图左上角标了是头像还是壁纸，右上角带「新」的是最近几天放上来的。点开是完整原图，左右两边的箭头能接着翻，不用退回列表。</p>
+
+    <div class="grid" id="grid" data-mode="home" data-limit="9"></div>
 
     <noscript>
       <p class="notice">这个站点靠脚本读图，请打开浏览器的 JavaScript。</p>
@@ -108,6 +120,27 @@
     </div>
   </section>
 
+  <!-- ==================== 能用在哪 ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">能用在哪</h2>
+    </div>
+    <div class="uses">
+      <div class="use">
+        <span class="use-name">社交头像</span>
+        <p>微信、QQ、小红书、微博的头像都能直接换，方图不用再裁一圈。</p>
+      </div>
+      <div class="use">
+        <span class="use-name">手机壁纸</span>
+        <p>竖版图，锁屏、桌面、聊天背景都合适，换上不会缺一块。</p>
+      </div>
+      <div class="use">
+        <span class="use-name">电脑壁纸</span>
+        <p>横版图，铺满屏幕不变形，宽屏窄屏都能用。</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== 怎么找图 ==================== -->
   <section class="section section-divide">
     <div class="section-head">
@@ -130,11 +163,11 @@
     <div class="prose">
       <p>
         图都是我一张一张做的，没有搬运，也没有从别处收图改一改就当自己的。
+        这些图只在拾光图库发过，别的地方没有，也没有投给别的图站。
         更新没什么规律，手上攒够一批就放上来，一周几张也有，半个月没动静也有。
       </p>
       <p>
-        图永久免费，不会有付费墙。觉得好用，把它发给朋友、家里人，就是帮了我最大的忙；
-        手头宽裕，也可以去 <a href="sponsor.html"><strong>赞助支持</strong></a>，让我多做几张。
+        图永久免费，不会有付费墙，也不会哪天改成收费才能看。
       </p>
     </div>
   </section>
@@ -151,14 +184,16 @@
       <a href="sponsor.html">赞助支持</a>
       <a href="about.html">关于我</a>
     </nav>
-    <p>© <span data-year>2026</span> 拾光图库，图片均为自制，可自行保存使用</p>
+    <p>© <span data-year>2026</span> 拾光图库，图片自制，只在这里发布</p>
   </div>
 </footer>
 
 <button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
 
-<script src="data/works.js?v=1796939142"></script>
+<script src="data/works.js?v=1796949296"></script>
 <script src="js/common.js?v=20261211a"></script>
 <script src="js/gallery.js?v=20261211a"></script>
 </body>
 </html>
+
+

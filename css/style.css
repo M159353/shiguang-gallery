@@ -238,10 +238,9 @@ button:focus-visible {
 }
 
 .entry {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 18px;
+  position: relative;
+  display: block;
+  padding: 16px 18px 18px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -253,10 +252,18 @@ button:focus-visible {
   transform: translateY(-2px);
 }
 
+/* 序号和标题同一行，右侧留出「看全部」的位置 */
+.entry-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 92px;
+}
+
 .entry-index {
   flex: 0 0 auto;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: var(--accent-soft);
   color: var(--accent);
@@ -268,28 +275,48 @@ button:focus-visible {
 }
 
 .entry-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  display: block;
   min-width: 0;
 }
 
 .entry-title { font-size: 15px; color: var(--text); }
 
-.entry-desc { font-size: 12px; color: var(--text-3); }
+.entry-desc {
+  display: block;
+  margin-top: 9px;
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.65;
+}
+
+/* 每个区能筛什么，一行写清楚，两边格式一样 */
+.entry-meta {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-3);
+}
+
+.entry-meta b {
+  font-weight: 500;
+  color: #8a7f6d;
+}
 
 /* 右侧那个像按钮的入口标签，比一个箭头更明确 */
 .entry-go {
-  margin-left: auto;
+  position: absolute;
+  top: 15px;
+  right: 16px;
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 15px;
+  padding: 7px 14px;
   border-radius: 999px;
   background: var(--text);
   color: #fff;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   white-space: nowrap;
   transition: background-color 0.18s ease;
@@ -320,6 +347,9 @@ button:focus-visible {
 
 @media (min-width: 1100px) {
   .grid { grid-template-columns: repeat(4, 1fr); }
+
+  /* 首页是混排预览，三列就够，图大一点角标也看得清 */
+  .grid[data-mode="home"] { grid-template-columns: repeat(3, 1fr); }
 }
 
 .card {
@@ -338,6 +368,45 @@ button:focus-visible {
 }
 
 /* 鼠标移上去才出现的轻提示，卡片上没有文字 */
+/* 首页混排时，左上角标一下这张是头像还是壁纸 */
+.card-tag {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 2;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(35, 34, 32, 0.06);
+  box-shadow: 0 2px 8px -4px rgba(35, 34, 32, 0.5);
+  color: #2b2a28;
+  font-size: 11.5px;
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* 最近几天放上来的图，右上角标一个「新」 */
+.card-new {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 2;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(143, 91, 46, 0.28);
+  box-shadow: 0 2px 8px -4px rgba(35, 34, 32, 0.5);
+  color: #8f5b2e;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
 .thumb-hint {
   position: absolute;
   right: 8px;
@@ -544,6 +613,13 @@ button:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+/* 这一类还没有图，先淡下去，别让人点进去才知道是空的 */
+.chip.is-empty { opacity: 0.42; }
+
+.chip.is-empty:hover { opacity: 0.62; }
+
+.chip.is-empty.is-active { opacity: 0.7; }
+
 /* 筛选结果数量，紧跟在按钮右边，和第一排对齐 */
 .result-line {
   font-size: 13.5px;
@@ -739,6 +815,44 @@ button:focus-visible {
   color: var(--text-2);
 }
 
+/* 首页「能用在哪」三块 */
+.uses {
+  display: grid;
+  gap: var(--gap);
+}
+
+/* 列表上方一句提示，说明点开之后能干什么 */
+.section-note {
+  margin: -2px 0 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-3);
+}
+
+.use {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.use-name {
+  display: block;
+  font-size: 14.5px;
+  color: var(--text);
+}
+
+.use p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--text-2);
+}
+
+@media (min-width: 760px) {
+  .uses { grid-template-columns: repeat(3, 1fr); }
+}
+
 /* ============================ 关于页 ============================ */
 
 .about-lead {
@@ -773,6 +887,14 @@ button:focus-visible {
   border-top: 1px solid var(--line);
   font-size: 14px;
   color: var(--text-2);
+}
+
+/* 关于页最下面那段「怎么逛」，跟上面的两栏区隔开 */
+.about-guide {
+  max-width: none;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
 }
 
 /* ============================ 常见问题 ============================ */
@@ -826,6 +948,17 @@ button:focus-visible {
 .sponsor-text { max-width: 560px; font-size: 14.5px; color: var(--text-2); }
 
 .sponsor-text p + p { margin-top: 14px; }
+
+/* 说清楚打赏不是买图，别让人误会 */
+.sponsor-note {
+  padding: 12px 14px;
+  border-left: 2px solid #d6c9b4;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 0 8px 8px 0;
+  font-size: 13.5px !important;
+  line-height: 1.75;
+  color: var(--text-3);
+}
 
 /* 文案下面的两个按钮，别让左边空一大片 */
 .sponsor-actions {
@@ -897,11 +1030,14 @@ button:focus-visible {
 .viewer-back:hover { color: var(--text); border-color: #bdb6ab; background: #f4f2ee; }
 
 .viewer-stage {
-  position: relative;      /* 供图片失败占位提示定位 */
+  position: relative;      /* 供图片失败占位提示和左右箭头定位 */
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px;
+  width: max-content;      /* 框跟着图片走，左右按钮才贴得住图边 */
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 10px 78px;      /* 左右留出按钮的位置，按钮在图外面 */
   background: var(--bg);
   border: 1px solid transparent;
   border-radius: var(--radius);
@@ -917,12 +1053,50 @@ button:focus-visible {
   object-fit: contain;
 }
 
-.viewer-actions {
+/* 图片左右两边的翻张按钮：放在图外面，深色底，离多远都看得见 */
+.stage-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
   display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 16px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 62px;
+  padding: 13px 0 11px;
+  transform: translateY(-50%);
+  border-radius: 14px;
+  background: rgba(38, 37, 34, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 22px -14px rgba(35, 34, 32, 0.7);
+  color: #fff;
+  transition: background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
 }
+
+.stage-prev { left: 12px; }
+.stage-next { right: 12px; }
+
+.stage-arrow {
+  font-size: 22px;
+  line-height: 1;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.stage-label {
+  font-size: 12px;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.82);
+  letter-spacing: 0.02em;
+}
+
+.stage-nav:hover {
+  background: #262522;
+  box-shadow: 0 14px 26px -14px rgba(35, 34, 32, 0.8);
+}
+
+/* 没有上一张 / 下一张时整块藏掉 */
+.stage-nav[aria-disabled="true"] { display: none; }
 
 .btn {
   display: inline-flex;
@@ -957,10 +1131,58 @@ button:focus-visible {
   pointer-events: none;
 }
 
-.save-tip {
-  margin-top: 14px;
+/* 图下面那一行：这是第几张 */
+.viewer-count {
+  max-width: 680px;
+  margin: 12px auto 0;
+  text-align: center;
   font-size: 12.5px;
+  letter-spacing: 0.04em;
   color: var(--text-3);
+}
+
+/* 复制链接按钮，做小一点，不抢图的注意力 */
+.viewer-actions {
+  display: flex;
+  justify-content: center;
+  max-width: 680px;
+  margin: 12px auto 0;
+}
+
+.viewer-actions .btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+/* 图下面的说明：写清楚怎么存、怎么翻，字不能太小 */
+.viewer-tip {
+  margin: 18px auto 0;
+  max-width: 680px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid #c9bda9;
+  border-radius: 10px;
+}
+
+.viewer-tip p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-2);
+}
+
+.viewer-tip strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.viewer-tip-sub {
+  margin-top: 8px !important;
+  font-size: 13px !important;
+  color: var(--text-3) !important;
 }
 
 /* 原图页底部：接着看别的 */
@@ -969,7 +1191,8 @@ button:focus-visible {
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-  margin-top: 18px;
+  max-width: 680px;
+  margin: 22px auto 0;
   padding-top: 16px;
   border-top: 1px solid var(--line);
   font-size: 13px;
@@ -992,7 +1215,7 @@ button:focus-visible {
 
 .site-footer {
   margin-top: 34px;
-  padding: 26px 0 32px;
+  padding: 26px 0 calc(32px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
   background: #f2f1ee;
 }
@@ -1081,9 +1304,36 @@ button:focus-visible {
 
   .viewer-stage img { max-height: 66vh; }
 
+  /* 手机上箭头按钮缩小，位置放在图外面，只留箭头 */
+  .viewer-stage { padding: 8px 44px; }
+
+  .stage-nav { width: 38px; padding: 14px 0; border-radius: 11px; }
+  .stage-prev { left: 2px; }
+  .stage-next { right: 2px; }
+  .stage-arrow { font-size: 20px; }
+  .stage-label { display: none; }
+
+  .viewer-tip { padding: 12px 14px; }
+  .viewer-tip p { font-size: 13.5px; }
+
   .qr-card { margin: 0 auto; }
 
   .back-top { right: 12px; bottom: 16px; width: 38px; height: 38px; }
+}
+
+/* 更窄的手机上，按钮再收一点，图才不至于被挤得太小 */
+@media (max-width: 400px) {
+  .viewer-stage { padding: 6px 36px; }
+  .stage-nav { width: 32px; padding: 12px 0; border-radius: 9px; }
+  .stage-arrow { font-size: 18px; }
+}
+
+/* 用键盘 Tab 走的时候给个清楚的框，鼠标点不显示 */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #8a7f6d;
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* 尊重系统「减少动态效果」设置 */

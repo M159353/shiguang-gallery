@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>查看原图 · 拾光图库</title>
 <meta name="description" content="看完整的原图，可以直接保存。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="拾光图库">
+<meta property="og:title" content="查看原图 · 拾光图库">
+<meta property="og:description" content="点开就是原图，不压缩，长按或右键就能存。">
 <meta name="theme-color" content="#f6f6f4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css?v=20261211a">
@@ -40,6 +44,17 @@
   <!-- 原图：加载失败时显示下面的占位 -->
   <div class="viewer-stage" id="viewerStage" hidden>
     <img id="viewerImg" alt="">
+
+    <a class="stage-nav stage-prev" id="prevBtn" href="#" aria-disabled="true">
+      <span class="stage-arrow">‹</span>
+      <span class="stage-label">上一张</span>
+    </a>
+
+    <a class="stage-nav stage-next" id="nextBtn" href="#" aria-disabled="true">
+      <span class="stage-arrow">›</span>
+      <span class="stage-label">下一张</span>
+    </a>
+
     <span class="thumb-fallback" hidden>
       <span class="ph-mark"></span>
       <span class="ph-text">这张图还没放上来</span>
@@ -47,17 +62,17 @@
     </span>
   </div>
 
+  <p class="viewer-count" id="viewerCount" hidden></p>
+
   <div id="viewerBody" hidden>
-    <div class="viewer-actions">
-      <a class="btn btn-solid" id="downloadBtn" href="#" download>存原图</a>
-      <a class="btn" id="prevBtn" href="#" aria-disabled="true">上一张</a>
-      <a class="btn" id="nextBtn" href="#" aria-disabled="true">下一张</a>
+    <div class="viewer-tip">
+      <p><strong>怎么存</strong>：手机上长按图片，选「保存图片」；电脑上右键图片，选「图片另存为」。存下来的就是原图，没有再压过。</p>
+      <p class="viewer-tip-sub">想翻别的：点图片左右两边的箭头，手机上左右滑一下也行，电脑上按键盘的 ← → 也可以。</p>
     </div>
 
-    <p class="save-tip">
-      手机长按图片选「保存图片」；电脑右键「图片另存为」，或者点上面的「存原图」。
-      存下来的就是原图，没有再压缩过。
-    </p>
+    <div class="viewer-actions">
+      <button class="btn btn-ghost" id="copyBtn" type="button">复制这张的链接</button>
+    </div>
 
     <div class="viewer-next">
       <span>还想要别的？</span>
@@ -77,14 +92,16 @@
       <a href="sponsor.html">赞助支持</a>
       <a href="about.html">关于我</a>
     </nav>
-    <p>© <span data-year>2026</span> 拾光图库，图片均为自制，可自行保存使用</p>
+    <p>© <span data-year>2026</span> 拾光图库，图片自制，只在这里发布</p>
   </div>
 </footer>
 
 <button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
 
-<script src="data/works.js?v=1796939142"></script>
+<script src="data/works.js?v=1796949296"></script>
 <script src="js/common.js?v=20261211a"></script>
 <script src="js/viewer.js?v=20261211a"></script>
 </body>
 </html>
+
+

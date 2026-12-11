@@ -120,7 +120,11 @@ def write(files):
     ]
     for f in files:
         w, h = image_size(os.path.join(ROOT, f))
-        lines.append('  { "path": "%s", "w": %d, "h": %d },' % (f, w, h))
+        try:
+            import_time = int(os.path.getmtime(os.path.join(ROOT, f)))
+        except OSError:
+            import_time = 0
+        lines.append('  { "path": "%s", "w": %d, "h": %d, "t": %d },' % (f, w, h, import_time))
     lines.append('];')
     lines.append('')
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://m159353.github.io/shiguang-gallery/sitemap.xml

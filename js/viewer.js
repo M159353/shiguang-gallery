@@ -8,12 +8,13 @@
 
   var img = document.getElementById('viewerImg');
   var stage = document.getElementById('viewerStage');
-  var downloadBtn = document.getElementById('downloadBtn');
   var backLink = document.getElementById('backLink');
   var prevBtn = document.getElementById('prevBtn');
   var nextBtn = document.getElementById('nextBtn');
   var stateEl = document.getElementById('viewerState');
   var body = document.getElementById('viewerBody');
+  var countEl = document.getElementById('viewerCount');
+  var copyBtn = document.getElementById('copyBtn');
 
   if (!img) return;
 
@@ -24,16 +25,17 @@
   var nextURL = '';
   var backURL = 'index.html';
 
-  // 图片没加载出来时，把「存原图」按钮一起收掉，免得点到空文件
-  img.addEventListener('error', function () {
-    if (downloadBtn) downloadBtn.setAttribute('hidden', 'hidden');
-  });
-
   /* 键盘：左右翻张，Esc 回列表 */
   document.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft' && prevURL) location.href = prevURL;
     if (e.key === 'ArrowRight' && nextURL) location.href = nextURL;
     if (e.key === 'Escape') location.href = backURL;
+  });
+
+  /* 图片加载失败就明说一下，不留一块空白让人猜 */
+  img.addEventListener('error', function () {
+    if (!img.getAttribute('src')) return;
+    showState('这张图没能显示出来', '刷新一下再试，或者回列表换一张。');
   });
 
   /* 手机上左右滑，翻上一张下一张 */
@@ -89,50 +91,9 @@
     img.setAttribute('src', item.src);
     img.setAttribute('alt', item.type === 'avatar' ? '头像' : '壁纸');
 
-    // 存原图：先走正常下载，个别浏览器不支持 download 时会跳去打开图片，
-    // 这里拦下来改成直接存文件，不跳页
-    if (downloadBtn && !downloadBtn.getAttribute('data-bound')) {
-      downloadBtn.setAttribute('data-bound', '1');
-      downloadBtn.addEventListener('click', function (e) {
-        var src = downloadBtn.getAttribute('href');
-        if (!src || src === '#') return;
-
-        if (typeof fetch !== 'function') return;   // 老浏览器就让链接自己走
-
-        e.preventDefault();
-        var name = window.SG.fileName(src) || '图片';
-
-        fetch(src)
-          .then(function (res) {
-            if (!res.ok) throw new Error('bad status');
-            return res.blob();
-          })
-          .then(function (blob) {
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement('a');
-            a.href = url;
-            a.download = name;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-          })
-          .catch(function () {
-            // 存不下来（比如直接用本地文件打开），就提示手动存，不跳页
-            var tip = document.querySelector('.save-tip');
-            if (tip) {
-              tip.textContent = '这个浏览器不让网页直接存文件。长按图片选「保存图片」，或者右键「图片另存为」，存下来也是原图。';
-            }
-          });
-      });
-    }
-
-    // 保存原图（电脑端直接下载；手机端也可以长按图片保存）
-    downloadBtn.setAttribute('href', item.src);
-    downloadBtn.setAttribute('download', window.SG.fileName(item.src));
-
-    // 返回对应列表
+    // 返回对应列表，按钮上写清楚回的是哪个区
     backLink.setAttribute('href', listURL(item.type));
+    backLink.textContent = item.type === 'avatar' ? '返回头像列表' : '返回壁纸列表';
 
     // 同类型内的上一张 / 下一张（和列表同样的倒序：后放的在前）
     var siblings = items
@@ -146,28 +107,76 @@
     setNav(prevBtn, prev, '上一张');
     setNav(nextBtn, next, '下一张');
 
+    // 提前取一下相邻两张，点箭头时几乎不用等
+    preload(prev);
+    preload(next);
+
+    // 告诉人这是第几张，一共多少张
+    if (countEl) {
+      countEl.textContent = '第 ' + (index + 1) + ' 张，这一类一共 ' + siblings.length + ' 张';
+      countEl.removeAttribute('hidden');
+    }
+
     if (stateEl) stateEl.setAttribute('hidden', 'hidden');
     if (stage) stage.removeAttribute('hidden');
     if (body) body.removeAttribute('hidden');
   }
 
+  /* 复制这一页的链接，别人点开直接看到这张 */
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var url = location.href;
+      var back = copyBtn.textContent;
+
+      function done() {
+        copyBtn.textContent = '已复制，可以发给别人了';
+        setTimeout(function () { copyBtn.textContent = back; }, 1800);
+      }
+
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', 'readonly');
+        ta.style.position = 'fixed';
+        ta.style.top = '-999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch (e) { copyBtn.textContent = '复制不了，长按地址栏复制吧'; }
+        document.body.removeChild(ta);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  /* 相邻的图先悄悄取一份，翻页时就不用盯着白屏等 */
+  function preload(item) {
+    if (!item || !item.src) return;
+    var probe = new Image();
+    probe.src = item.src;
+  }
+
   function setNav(btn, target, label) {
     if (!btn) return;
+    btn.setAttribute('aria-label', label);
+
     if (target) {
       btn.setAttribute('href', 'viewer.html?id=' + encodeURIComponent(target.id));
-      btn.textContent = label;
       btn.removeAttribute('aria-disabled');
     } else {
       btn.removeAttribute('href');
-      btn.setAttribute('aria-disabled', 'true');
-      btn.textContent = label;
+      btn.setAttribute('aria-disabled', 'true');   // 没有就整个藏起来，不留灰块
     }
   }
 
   function showState(title, desc) {
     if (stage) stage.setAttribute('hidden', 'hidden');
     if (body) body.setAttribute('hidden', 'hidden');
-    if (downloadBtn) downloadBtn.setAttribute('hidden', 'hidden');
     if (!stateEl) return;
 
     stateEl.innerHTML =

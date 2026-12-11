@@ -17,6 +17,7 @@
     var path = typeof raw === 'string' ? raw : (raw && raw.path) || '';
     var w = (raw && raw.w) || 0;
     var h = (raw && raw.h) || 0;
+    var t = (raw && raw.t) || 0;
 
     var type = path.indexOf('assets/avatars/') === 0 ? 'avatar' : 'wallpaper';
     var base = path.split('/').pop().replace(/\.[^.]+$/, '');
@@ -50,7 +51,9 @@
       title: title,
       w: w,
       h: h,
-      orient: orient
+      orient: orient,
+      added: t * 1000,
+      isNew: t > 0 && (Date.now() - t * 1000) < 7 * 24 * 3600 * 1000   // 七天内算新图
     };
   }
 
@@ -166,7 +169,7 @@
   });
 
   /* ----------------------------------------------------------------------
-     6. 对外暴露的小工具
+     7. 对外暴露的小工具
      ---------------------------------------------------------------------- */
   window.SG = {
     loadData: loadData,

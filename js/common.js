@@ -9,6 +9,12 @@
   var CATS = ['真人', '二次元'];
 
   /* ----------------------------------------------------------------------
+     0. 滚动位置
+        刷新、从别处进来都从顶部开始看；只有从大图点「返回列表」才接上次的位置。
+        具体由 head 里的 js/scrolltop.js 在页面空白时就接管，这里不再重复处理
+     ---------------------------------------------------------------------- */
+
+  /* ----------------------------------------------------------------------
      1. 读清单（data/works.js 里的 window.SG_WORKS）
         每项是 { path, w, h }，也兼容只写路径的旧格式
         文件名就是信息：分类-标题.jpg
@@ -17,7 +23,14 @@
     var path = typeof raw === 'string' ? raw : (raw && raw.path) || '';
     var w = (raw && raw.w) || 0;
     var h = (raw && raw.h) || 0;
-    var t = (raw && raw.t) || 0;
+
+    // 列表里用的那张小图，放在 assets/thumbs/，和原图同名
+    var thumb = (raw && raw.thumb) || path
+      .replace('assets/avatars/', 'assets/thumbs/')
+      .replace('assets/wallpapers/', 'assets/thumbs/');
+    var tw = (raw && raw.tw) || 0;
+    var th = (raw && raw.th) || 0;
+    var color = (raw && raw.c) || '';
 
     var type = path.indexOf('assets/avatars/') === 0 ? 'avatar' : 'wallpaper';
     var base = path.split('/').pop().replace(/\.[^.]+$/, '');
@@ -45,15 +58,17 @@
     return {
       id: path,
       src: path,
+      thumb: thumb,
       type: type,
       category: category,
       sex: sex,
       title: title,
       w: w,
       h: h,
-      orient: orient,
-      added: t * 1000,
-      isNew: t > 0 && (Date.now() - t * 1000) < 7 * 24 * 3600 * 1000   // 七天内算新图
+      tw: tw,
+      th: th,
+      color: color,
+      orient: orient
     };
   }
 
@@ -185,13 +200,6 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
-    },
-
-    /* 分类 -> 缩略图比例样式类 */
-    thumbClass: function (type) {
-      if (type === 'avatar') return 'is-avatar';
-      if (type === 'wallpaper') return 'is-wallpaper';
-      return 'is-mixed';
     },
 
     /* 取文件名，占位提示里显示该放哪个文件 */

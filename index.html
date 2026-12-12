@@ -3,16 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>拾光图库 · 原创头像与壁纸，免费下载</title>
-<meta name="description" content="自己做的头像和壁纸，真人和二次元的都有。全部免费下载，不用注册。">
+<title>拾光图库 · 自制头像与壁纸，原尺寸免费下载</title>
+<meta name="description" content="自己做的头像和壁纸，真人和二次元都有，男女能筛。点开就是原尺寸大图，不加水印，全部免费，不用注册，存下来就能换。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="拾光图库">
 <meta property="og:title" content="拾光图库 · 独家头像与壁纸">
-<meta property="og:description" content="自己做的头像和壁纸，真人和二次元的都有，原图不压缩，只在这里发布。">
+<meta property="og:description" content="自己做的头像和壁纸，真人和二次元都有，点开就是原尺寸，不加水印，只在这里发布。">
 <meta property="og:url" content="https://m159353.github.io/shiguang-gallery/">
+<link rel="canonical" href="https://m159353.github.io/shiguang-gallery/">
 <meta name="theme-color" content="#f6f6f4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=20261211a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="js/scrolltop.js?v=20261213n"></script>
+<link rel="stylesheet" href="css/style.css?v=20261213n">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://m159353.github.io/shiguang-gallery/#website",
+      "name": "拾光图库",
+      "url": "https://m159353.github.io/shiguang-gallery/",
+      "inLanguage": "zh-CN",
+      "description": "自制头像与壁纸，真人和二次元都有，免费下载。"
+    },
+    {
+      "@type": "ImageGallery",
+      "@id": "https://m159353.github.io/shiguang-gallery/#gallery",
+      "name": "拾光图库 · 自制头像与壁纸",
+      "url": "https://m159353.github.io/shiguang-gallery/",
+      "isPartOf": { "@id": "https://m159353.github.io/shiguang-gallery/#website" },
+      "about": "原创头像与手机壁纸"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -42,17 +69,24 @@
     <h1>拾光图库</h1>
     <p class="hero-desc">
       头像和壁纸都是我自己做的，只在这里发，别的地方没有。
-      真人、二次元都有，男女分开，能按分类、性别、竖横着筛。
-      头像是一张方的，换上就是完整的一张；壁纸分手机竖版和电脑横版，按屏幕挑。
-      图都是原图，不压缩、不加水印，点开看大图，不用注册，也不用付钱。
+      真人、二次元都有，竖版横版分开摆。
+      点开就是原尺寸，不加水印，不用注册，也不用付钱。
     </p>
+  </section>
+
+  <section class="support-strip">
+    <div class="support-text">
+      <strong>图永久免费，站里没有广告</strong>
+      <p>这个站只有赞助这一处进项，撑着站开着，也撑着图接着做。</p>
+    </div>
+    <a class="btn" href="sponsor.html">赞助支持</a>
   </section>
 
   <!-- ==================== 两个分区入口 ==================== -->
   <section class="entries" aria-label="分区入口">
     <a class="entry" href="avatars.html">
       <span class="entry-head">
-        <span class="entry-index">01</span>
+        <span class="entry-index">1</span>
         <span class="entry-title">头像专区</span>
       </span>
       <span class="entry-text">
@@ -64,39 +98,15 @@
 
     <a class="entry" href="wallpapers.html">
       <span class="entry-head">
-        <span class="entry-index">02</span>
+        <span class="entry-index">2</span>
         <span class="entry-title">壁纸专区</span>
       </span>
       <span class="entry-text">
-        <span class="entry-desc">手机竖版、电脑横版分开放，按屏幕挑就行。</span>
-        <span class="entry-meta"><b>能筛：</b>真人 / 二次元 · 男 / 女 · 竖屏 / 横屏 · <span data-count="wallpaper" data-suffix="张" data-zero="还没放图"> </span></span>
+        <span class="entry-desc">手机竖版和电脑横版分开摆，都是一整张，不裁不拼。</span>
+        <span class="entry-meta"><b>能筛：</b>真人 / 二次元 · 男 / 女 · 竖版 / 横版 · <span data-count="wallpaper" data-suffix="张" data-zero="还没放图"> </span></span>
       </span>
       <span class="entry-go">看全部 →</span>
     </a>
-  </section>
-
-  <!-- ==================== 最近更新 ==================== -->
-  <section class="section">
-    <div class="section-head">
-      <h2 class="section-title">最近放的</h2>
-      <div class="section-links">
-        <a href="avatars.html">全部头像</a>
-        <a href="wallpapers.html">全部壁纸</a>
-      </div>
-    </div>
-
-    <div class="state" id="gridState">
-      <span class="dots"><i></i><i></i><i></i></span>
-      <span>加载中…</span>
-    </div>
-
-    <p class="section-note">图左上角标了是头像还是壁纸，右上角带「新」的是最近几天放上来的。点开是完整原图，左右两边的箭头能接着翻，不用退回列表。</p>
-
-    <div class="grid" id="grid" data-mode="home" data-limit="9"></div>
-
-    <noscript>
-      <p class="notice">这个站点靠脚本读图，请打开浏览器的 JavaScript。</p>
-    </noscript>
   </section>
 
   <!-- ==================== 怎么存 ==================== -->
@@ -107,7 +117,7 @@
     <div class="steps">
       <div class="step">
         <span class="step-num">1</span>
-        <p>点开想用的那张，进到原图页面，图是完整的。</p>
+        <p>点开想用的那张，看到的就是完整的大图。</p>
       </div>
       <div class="step">
         <span class="step-num">2</span>
@@ -128,7 +138,7 @@
     <div class="uses">
       <div class="use">
         <span class="use-name">社交头像</span>
-        <p>微信、QQ、小红书、微博的头像都能直接换，方图不用再裁一圈。</p>
+        <p>方图，存下来直接就能换，不用自己再裁一圈。</p>
       </div>
       <div class="use">
         <span class="use-name">手机壁纸</span>
@@ -136,7 +146,7 @@
       </div>
       <div class="use">
         <span class="use-name">电脑壁纸</span>
-        <p>横版图，铺满屏幕不变形，宽屏窄屏都能用。</p>
+        <p>横版按电脑屏幕的比例做，放上去就是整张，不拉伸也不留边。</p>
       </div>
     </div>
   </section>
@@ -148,12 +158,10 @@
     </div>
     <div class="prose">
       <p>
-        头像是方的，壁纸有竖有横。进到专区先看第一排：全部、真人、二次元，挑你要的分类；
-        第二排挑男女，壁纸还多一组竖屏横屏，竖的给手机，横的给电脑。
+        头像是方的，都在头像专区。壁纸分竖版和横版两段，竖版给手机，横版给电脑。
       </p>
       <p>
-        几排条件可以一起用，比如「二次元 女 竖屏」，筛完剩几张会写在按钮右边。
-        想放宽就再点一下同样的按钮，条件是取消，不是叠加。
+        分类和男女都能点，比如「二次元」加「女」，出来就是二次元女头像；再点一下取消，点另一个直接换过去。
       </p>
     </div>
   </section>
@@ -168,6 +176,9 @@
       </p>
       <p>
         图永久免费，不会有付费墙，也不会哪天改成收费才能看。
+        站里没有广告，也没有别处的收入；素材、工具和做图占掉的时间，都靠赞助支持这一处。
+        它撑着两件事：站一直开着，新图一直放上来。
+        <a href="sponsor.html">扫码支持</a>是最直接的办法。
       </p>
     </div>
   </section>
@@ -190,9 +201,8 @@
 
 <button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
 
-<script src="data/works.js?v=1796949296"></script>
-<script src="js/common.js?v=20261211a"></script>
-<script src="js/gallery.js?v=20261211a"></script>
+<script src="data/works.js?v=1797055680"></script>
+<script src="js/common.js?v=20261213n"></script>
 </body>
 </html>
 

@@ -15,11 +15,13 @@
   var body = document.getElementById('viewerBody');
   var countEl = document.getElementById('viewerCount');
   var copyBtn = document.getElementById('copyBtn');
+  var loadTip = document.getElementById('stageLoading');
 
   if (!img) return;
 
   var esc = window.SG.esc;
   var id = new URLSearchParams(location.search).get('id') || '';
+  var fullSrc = '';   // 当前正在等的原尺寸大图，用来区分小图失败
 
   var prevURL = '';
   var nextURL = '';
@@ -34,7 +36,11 @@
 
   /* 图片加载失败就明说一下，不留一块空白让人猜 */
   img.addEventListener('error', function () {
-    if (!img.getAttribute('src')) return;
+    var now = img.getAttribute('src');
+    if (!now) return;
+    // 小图先顶上时挂了不算，等大图那张再说
+    if (fullSrc && now !== fullSrc) return;
+    if (loadTip) loadTip.setAttribute('hidden', 'hidden');
     showState('这张图没能显示出来', '刷新一下再试，或者回列表换一张。');
   });
 
@@ -86,10 +92,32 @@
      渲染详情
      ---------------------------------------------------------------------- */
   function render(item, items) {
-    document.title = (item.type === 'avatar' ? '头像' : '壁纸') + ' · 拾光图库';
+    var kind = item.type === 'avatar' ? '头像' : '壁纸';
+    var who = (item.category || '') + (item.sex || '');
+    var name = who ? who + kind : kind;
+    var alt = item.title ? name + ' · ' + item.title : name;
 
-    img.setAttribute('src', item.src);
-    img.setAttribute('alt', item.type === 'avatar' ? '头像' : '壁纸');
+    document.title = alt + ' · 拾光图库';
+
+    // 先把列表里那张小图顶上去，页面立刻有东西；原尺寸大图在后台接着下
+    fullSrc = item.src;
+    if (item.thumb) {
+      img.classList.add('is-preview');
+      img.setAttribute('src', item.thumb);
+    }
+    img.setAttribute('alt', alt);
+
+    if (loadTip) loadTip.removeAttribute('hidden');
+    var full = new Image();
+    full.onload = function () {
+      img.classList.remove('is-preview');
+      img.setAttribute('src', item.src);
+      if (loadTip) loadTip.setAttribute('hidden', 'hidden');
+    };
+    full.onerror = function () {
+      if (loadTip) loadTip.setAttribute('hidden', 'hidden');
+    };
+    full.src = item.src;
 
     // 返回对应列表，按钮上写清楚回的是哪个区
     backLink.setAttribute('href', listURL(item.type));
@@ -120,6 +148,38 @@
     if (stateEl) stateEl.setAttribute('hidden', 'hidden');
     if (stage) stage.removeAttribute('hidden');
     if (body) body.removeAttribute('hidden');
+
+    markForSearch(item, alt);
+  }
+
+  /* 每张图都有自己的地址，别让搜索引擎把带参数的页面当成重复页 */
+  function markForSearch(item, alt) {
+    var url = location.origin + location.pathname + '?id=' + encodeURIComponent(item.id);
+
+    var link = document.querySelector('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.setAttribute('rel', 'canonical');
+      document.head.appendChild(link);
+    }
+    link.setAttribute('href', url);
+
+    var el = document.getElementById('imgJsonLd');
+    if (!el) {
+      el = document.createElement('script');
+      el.type = 'application/ld+json';
+      el.id = 'imgJsonLd';
+      document.head.appendChild(el);
+    }
+    el.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ImageObject',
+      'name': alt,
+      'contentUrl': new URL(item.src, location.href).href,
+      'width': item.w || undefined,
+      'height': item.h || undefined,
+      'isPartOf': { '@id': 'https://m159353.github.io/shiguang-gallery/#website' }
+    });
   }
 
   /* 复制这一页的链接，别人点开直接看到这张 */
@@ -154,11 +214,11 @@
     });
   }
 
-  /* 相邻的图先悄悄取一份，翻页时就不用盯着白屏等 */
+  /* 相邻的图先取一份小图，翻过去时先有东西看，大图再慢慢补 */
   function preload(item) {
-    if (!item || !item.src) return;
+    if (!item || !item.thumb) return;
     var probe = new Image();
-    probe.src = item.src;
+    probe.src = item.thumb;
   }
 
   function setNav(btn, target, label) {
@@ -166,7 +226,9 @@
     btn.setAttribute('aria-label', label);
 
     if (target) {
-      btn.setAttribute('href', 'viewer.html?id=' + encodeURIComponent(target.id));
+      btn.setAttribute('href', 'p/' + encodeURIComponent(
+        target.id.split('/').pop().replace(/\.[^.]+$/, '')
+      ) + '.html');
       btn.removeAttribute('aria-disabled');
     } else {
       btn.removeAttribute('href');

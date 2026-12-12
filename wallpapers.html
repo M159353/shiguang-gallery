@@ -3,16 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>壁纸专区 · 拾光图库</title>
-<meta name="description" content="独家壁纸，竖版配手机、横版铺电脑，真人和二次元都有，原图不压缩。">
+<title>壁纸专区 · 手机竖版与电脑横版壁纸免费下载 · 拾光图库</title>
+<meta name="description" content="自制壁纸，竖版给手机、横版给电脑，真人和二次元都有，男女能筛。点开是原尺寸大图，不加水印，全部免费。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="拾光图库">
 <meta property="og:title" content="壁纸专区 · 拾光图库">
-<meta property="og:description" content="竖版配手机，横版铺电脑，真人和二次元都有，点开就是原图。">
+<meta property="og:description" content="竖版给手机、横版给电脑，真人和二次元都有，点开就是原尺寸大图。">
 <meta property="og:url" content="https://m159353.github.io/shiguang-gallery/wallpapers.html">
+<link rel="canonical" href="https://m159353.github.io/shiguang-gallery/wallpapers.html">
 <meta name="theme-color" content="#f6f6f4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=20261211a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="js/scrolltop.js?v=20261213n"></script>
+<link rel="stylesheet" href="css/style.css?v=20261213n">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "壁纸专区 · 拾光图库",
+  "url": "https://m159353.github.io/shiguang-gallery/wallpapers.html",
+  "description": "独家自制手机壁纸，真人和二次元都有，免费下载。",
+  "isPartOf": { "@id": "https://m159353.github.io/shiguang-gallery/#website" }
+}
+</script>
 </head>
 <body>
 
@@ -38,31 +52,41 @@
   <section class="page-head">
     <h1>壁纸专区</h1>
     <p class="page-desc">
-      手机的、电脑的都在这里，原图不压缩，放大看也不糊。图全是自制，只在拾光图库发，
-      真人和二次元都有，也分了男女。竖版适合锁屏、桌面和聊天背景，横版铺满电脑屏幕不变形。
+      都是自己做的，真人和二次元都有，也分了男女。竖版给手机，横版给电脑，
+      两种分开摆，图和屏幕对得上。点开就是原尺寸，不加水印。
     </p>
     <p class="page-hint">
-      第一排挑分类，第二排左边挑男女，右边挑竖屏横屏。竖的适合手机锁屏，横的适合电脑和显示器。
-      几个条件能一起用，再点一次就取消。点开一张是完整原图，左右两边的箭头可以接着往下翻。
+      竖版、横版二选一，只能选一个；分类和男女点一个就选上，再点一下取消。
+      列表里是缩略图，点开才是原图。
     </p>
   </section>
 
+  <section class="support-strip">
+    <div class="support-text">
+      <strong>图都免费存，站里没有广告</strong>
+      <p>这个站只有赞助这一处进项。它撑着站一直开着，也撑着下一批图继续做。</p>
+    </div>
+    <a class="btn" href="sponsor.html">赞助支持</a>
+  </section>
+
   <div class="toolbar">
+    <div class="seg" id="seg" role="tablist" aria-label="竖版横版">
+      <button class="seg-btn is-active" type="button" data-seg="v" role="tab" aria-selected="true">竖版 <span class="chip-count" data-seg-count="v"></span></button>
+      <button class="seg-btn" type="button" data-seg="h" role="tab" aria-selected="false">横版 <span class="chip-count" data-seg-count="h"></span></button>
+    </div>
+
     <div class="filter-rows">
       <div class="filters" id="filters">
-        <button class="chip is-active" type="button" data-filter="全部" aria-pressed="true">全部 <span class="chip-count" data-chip-count="all"></span></button>
+        <button class="chip is-active" type="button" data-filter="全部" aria-pressed="true">不限 <span class="chip-count" data-chip-count="all"></span></button>
         <button class="chip" type="button" data-filter="真人" aria-pressed="false">真人 <span class="chip-count" data-chip-count="真人"></span></button>
         <button class="chip" type="button" data-filter="二次元" aria-pressed="false">二次元 <span class="chip-count" data-chip-count="二次元"></span></button>
       </div>
 
       <div class="filters filters-sub" id="filtersSub">
-        <button class="chip chip-sub" type="button" data-sex="男" aria-pressed="false">男 <span class="chip-count" data-sex-count="男"></span></button>
-        <button class="chip chip-sub" type="button" data-sex="女" aria-pressed="false">女 <span class="chip-count" data-sex-count="女"></span></button>
-        <button class="chip chip-sub chip-sub-gap" type="button" data-dir="v" aria-pressed="false">竖屏 <span class="chip-count" data-dir-count="v"></span></button>
-        <button class="chip chip-sub" type="button" data-dir="h" aria-pressed="false">横屏 <span class="chip-count" data-dir-count="h"></span></button>
+        <button class="chip" type="button" data-sex="男" aria-pressed="false">男 <span class="chip-count" data-sex-count="男"></span></button>
+        <button class="chip" type="button" data-sex="女" aria-pressed="false">女 <span class="chip-count" data-sex-count="女"></span></button>
       </div>
     </div>
-    <p class="result-line" id="resultLine"></p>
   </div>
 
   <div class="state" id="gridState">
@@ -70,7 +94,7 @@
     <span>加载中…</span>
   </div>
 
-  <div class="grid" id="grid" data-mode="list" data-type="wallpaper"></div>
+  <div class="grid" id="grid" data-type="wallpaper"></div>
 
   <noscript>
     <p class="notice">这个站点靠脚本读图，请打开浏览器的 JavaScript。</p>
@@ -101,9 +125,9 @@
 
 <button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
 
-<script src="data/works.js?v=1796949296"></script>
-<script src="js/common.js?v=20261211a"></script>
-<script src="js/gallery.js?v=20261211a"></script>
+<script src="data/works.js?v=1797055680"></script>
+<script src="js/common.js?v=20261213n"></script>
+<script src="js/gallery.js?v=20261213n"></script>
 </body>
 </html>
 

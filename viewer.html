@@ -4,14 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>查看原图 · 拾光图库</title>
-<meta name="description" content="看完整的原图，可以直接保存。">
+<meta name="description" content="看这张图的原尺寸大图，没有水印，也没有裁切。手机上长按图片，电脑上右键，就能存下来。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="拾光图库">
 <meta property="og:title" content="查看原图 · 拾光图库">
-<meta property="og:description" content="点开就是原图，不压缩，长按或右键就能存。">
+<meta property="og:description" content="原尺寸大图，不加水印，长按或右键就能存。">
+<meta property="og:url" content="https://m159353.github.io/shiguang-gallery/viewer.html">
+<link rel="canonical" href="https://m159353.github.io/shiguang-gallery/viewer.html">
+<meta name="robots" content="noindex">
+<script>
+/* 以前发出去的 viewer.html?id=assets/avatars/xxx.webp 还能用，
+   读到 id 就直接转去那张图自己的页面，不让旧链接变成死链 */
+(function () {
+  var m = location.search.match(/[?&]id=([^&]+)/);
+  if (!m) return;
+  var path;
+  try { path = decodeURIComponent(m[1]); } catch (e) { return; }
+  var base = path.split('/').pop().replace(/\.[^.]+$/, '');
+  if (!base) return;
+  location.replace('p/' + encodeURIComponent(base) + '.html');
+})();
+</script>
 <meta name="theme-color" content="#f6f6f4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=20261211a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="js/scrolltop.js?v=20261213n"></script>
+<link rel="stylesheet" href="css/style.css?v=20261213n">
 </head>
 <body>
 
@@ -45,6 +64,8 @@
   <div class="viewer-stage" id="viewerStage" hidden>
     <img id="viewerImg" alt="">
 
+    <span class="stage-loading" id="stageLoading" hidden>正在加载原图…</span>
+
     <a class="stage-nav stage-prev" id="prevBtn" href="#" aria-disabled="true">
       <span class="stage-arrow">‹</span>
       <span class="stage-label">上一张</span>
@@ -64,10 +85,17 @@
 
   <p class="viewer-count" id="viewerCount" hidden></p>
 
+  <section class="support-strip">
+    <div class="support-text">
+      <strong>这张免费存</strong>
+      <p>站里的开销靠赞助这一处撑着，下一批图也靠它。</p>
+    </div>
+    <a class="btn" href="sponsor.html">赞助支持</a>
+  </section>
+
   <div id="viewerBody" hidden>
     <div class="viewer-tip">
-      <p><strong>怎么存</strong>：手机上长按图片，选「保存图片」；电脑上右键图片，选「图片另存为」。存下来的就是原图，没有再压过。</p>
-      <p class="viewer-tip-sub">想翻别的：点图片左右两边的箭头，手机上左右滑一下也行，电脑上按键盘的 ← → 也可以。</p>
+      <p><strong>怎么存</strong>：手机上长按图片，选「保存图片」；电脑上右键图片，选「图片另存为」。存下来的就是这张大图，加过水印之类的事没有。</p>
     </div>
 
     <div class="viewer-actions">
@@ -98,9 +126,9 @@
 
 <button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
 
-<script src="data/works.js?v=1796949296"></script>
-<script src="js/common.js?v=20261211a"></script>
-<script src="js/viewer.js?v=20261211a"></script>
+<script src="data/works.js?v=1797055680"></script>
+<script src="js/common.js?v=20261213n"></script>
+<script src="js/viewer.js?v=20261213n"></script>
 </body>
 </html>
 

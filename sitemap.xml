@@ -1,33 +1,324 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://m159353.github.io/shiguang-gallery/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://m159353.github.io/shiguang-gallery/avatars.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://m159353.github.io/shiguang-gallery/wallpapers.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://m159353.github.io/shiguang-gallery/about.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://m159353.github.io/shiguang-gallery/sponsor.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E7%94%B7-%E7%BA%A2%E7%9E%B3.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/wallpapers/%E4%BA%8C%E6%AC%A1%E5%85%83-%E7%94%B7-%E7%BA%A2%E7%9E%B3.webp</image:loc>
+      <image:title>二次元男壁纸 · 红瞳</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E9%9B%AA%E5%B1%B1.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/avatars/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E9%9B%AA%E5%B1%B1.webp</image:loc>
+      <image:title>二次元女头像 · 雪山</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E7%9C%9F%E4%BA%BA-%E7%94%B7-%E4%B9%A6%E6%9E%B6.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/wallpapers/%E7%9C%9F%E4%BA%BA-%E7%94%B7-%E4%B9%A6%E6%9E%B6.webp</image:loc>
+      <image:title>真人男壁纸 · 书架</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E7%94%B7-%E7%BA%A2%E6%9C%88.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/wallpapers/%E4%BA%8C%E6%AC%A1%E5%85%83-%E7%94%B7-%E7%BA%A2%E6%9C%88.webp</image:loc>
+      <image:title>二次元男壁纸 · 红月</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E7%AA%97%E5%85%89.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/wallpapers/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E7%AA%97%E5%85%89.webp</image:loc>
+      <image:title>二次元女壁纸 · 窗光</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E7%94%B7-%E6%9C%88%E5%A4%9C.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/avatars/%E4%BA%8C%E6%AC%A1%E5%85%83-%E7%94%B7-%E6%9C%88%E5%A4%9C.webp</image:loc>
+      <image:title>二次元男头像 · 月夜</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E9%9C%93%E8%99%B9.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/avatars/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E9%9C%93%E8%99%B9.webp</image:loc>
+      <image:title>二次元女头像 · 霓虹</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E7%9C%9F%E4%BA%BA-%E5%A5%B3-%E5%92%96%E5%95%A1.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/wallpapers/%E7%9C%9F%E4%BA%BA-%E5%A5%B3-%E5%92%96%E5%95%A1.webp</image:loc>
+      <image:title>真人女壁纸 · 咖啡</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E7%9C%9F%E4%BA%BA-%E5%A5%B3-%E6%B0%B4%E4%B9%A1.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/wallpapers/%E7%9C%9F%E4%BA%BA-%E5%A5%B3-%E6%B0%B4%E4%B9%A1.webp</image:loc>
+      <image:title>真人女壁纸 · 水乡</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E7%9C%9F%E4%BA%BA-%E7%94%B7-%E6%A8%B1%E8%8A%B1%E8%A1%97.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/wallpapers/%E7%9C%9F%E4%BA%BA-%E7%94%B7-%E6%A8%B1%E8%8A%B1%E8%A1%97.webp</image:loc>
+      <image:title>真人男壁纸 · 樱花街</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E7%9C%9F%E4%BA%BA-%E7%94%B7-%E9%9B%AA%E5%A4%9C.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/wallpapers/%E7%9C%9F%E4%BA%BA-%E7%94%B7-%E9%9B%AA%E5%A4%9C.webp</image:loc>
+      <image:title>真人男壁纸 · 雪夜</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E8%90%BD%E6%A8%B1.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/wallpapers/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E8%90%BD%E6%A8%B1.webp</image:loc>
+      <image:title>二次元女壁纸 · 落樱</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E7%9C%9F%E4%BA%BA-%E7%94%B7-%E4%BE%BF%E5%88%A9%E5%BA%97.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/avatars/%E7%9C%9F%E4%BA%BA-%E7%94%B7-%E4%BE%BF%E5%88%A9%E5%BA%97.webp</image:loc>
+      <image:title>真人男头像 · 便利店</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E7%9C%9F%E4%BA%BA-%E5%A5%B3-%E6%88%8F%E6%9C%8D.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/wallpapers/%E7%9C%9F%E4%BA%BA-%E5%A5%B3-%E6%88%8F%E6%9C%8D.webp</image:loc>
+      <image:title>真人女壁纸 · 戏服</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E7%9C%9F%E4%BA%BA-%E7%94%B7-%E9%9B%A8%E5%B7%B7.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/wallpapers/%E7%9C%9F%E4%BA%BA-%E7%94%B7-%E9%9B%A8%E5%B7%B7.webp</image:loc>
+      <image:title>真人男壁纸 · 雨巷</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E7%94%B7-%E5%8F%A4%E9%A3%8E.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/avatars/%E4%BA%8C%E6%AC%A1%E5%85%83-%E7%94%B7-%E5%8F%A4%E9%A3%8E.webp</image:loc>
+      <image:title>二次元男头像 · 古风</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E5%85%89%E5%BD%B1.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/wallpapers/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E5%85%89%E5%BD%B1.webp</image:loc>
+      <image:title>二次元女壁纸 · 光影</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E6%B5%B7%E8%BE%B9.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/wallpapers/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E6%B5%B7%E8%BE%B9.webp</image:loc>
+      <image:title>二次元女壁纸 · 海边</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E8%A1%97%E5%A4%B4.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/wallpapers/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E8%A1%97%E5%A4%B4.webp</image:loc>
+      <image:title>二次元女壁纸 · 街头</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E7%9C%9F%E4%BA%BA-%E7%94%B7-%E6%97%A5%E8%90%BD.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/wallpapers/%E7%9C%9F%E4%BA%BA-%E7%94%B7-%E6%97%A5%E8%90%BD.webp</image:loc>
+      <image:title>真人男壁纸 · 日落</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E7%94%B7-%E5%9F%8E%E5%B8%82%E5%A4%9C.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/wallpapers/%E4%BA%8C%E6%AC%A1%E5%85%83-%E7%94%B7-%E5%9F%8E%E5%B8%82%E5%A4%9C.webp</image:loc>
+      <image:title>二次元男壁纸 · 城市夜</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E7%94%B7-%E9%9B%A8%E5%A4%9C.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/avatars/%E4%BA%8C%E6%AC%A1%E5%85%83-%E7%94%B7-%E9%9B%A8%E5%A4%9C.webp</image:loc>
+      <image:title>二次元男头像 · 雨夜</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E6%A0%91%E4%B8%8B.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/avatars/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E6%A0%91%E4%B8%8B.webp</image:loc>
+      <image:title>二次元女头像 · 树下</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E7%9C%9F%E4%BA%BA-%E5%A5%B3-%E7%A0%96%E5%A2%99.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/avatars/%E7%9C%9F%E4%BA%BA-%E5%A5%B3-%E7%A0%96%E5%A2%99.webp</image:loc>
+      <image:title>真人女头像 · 砖墙</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E6%A8%B1%E8%8A%B1.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/avatars/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E6%A8%B1%E8%8A%B1.webp</image:loc>
+      <image:title>二次元女头像 · 樱花</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E7%94%B7-%E6%B5%B7%E8%BE%B9.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/avatars/%E4%BA%8C%E6%AC%A1%E5%85%83-%E7%94%B7-%E6%B5%B7%E8%BE%B9.webp</image:loc>
+      <image:title>二次元男头像 · 海边</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E9%BB%84%E6%98%8F.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/wallpapers/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E9%BB%84%E6%98%8F.webp</image:loc>
+      <image:title>二次元女壁纸 · 黄昏</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E7%9C%9F%E4%BA%BA-%E5%A5%B3-%E9%9D%A0%E7%AA%97.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/avatars/%E7%9C%9F%E4%BA%BA-%E5%A5%B3-%E9%9D%A0%E7%AA%97.webp</image:loc>
+      <image:title>真人女头像 · 靠窗</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://m159353.github.io/shiguang-gallery/p/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E9%BB%91%E5%8F%91.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://m159353.github.io/shiguang-gallery/assets/avatars/%E4%BA%8C%E6%AC%A1%E5%85%83-%E5%A5%B3-%E9%BB%91%E5%8F%91.webp</image:loc>
+      <image:title>二次元女头像 · 黑发</image:title>
+    </image:image>
   </url>
 </urlset>
